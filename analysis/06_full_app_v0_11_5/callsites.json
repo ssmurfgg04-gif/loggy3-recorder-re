@@ -1,0 +1,107 @@
+{
+  "CreateFileW": [
+    "0x576f0",
+    "0x8ad7d",
+    "0x1785de",
+    "0x178685"
+  ],
+  "IsDebuggerPresent": [
+    "0x16d7ef"
+  ],
+  "QueryUnbiasedInterruptTime": [
+    "0x3a563",
+    "0x3b28f",
+    "0x3f54b"
+  ],
+  "WriteFile": [
+    "0x177755",
+    "0x177d5a",
+    "0x177da7",
+    "0x177f5c",
+    "0x17807c",
+    "0x1781ee"
+  ],
+  "GetAsyncKeyState": [
+    "0x76bc2",
+    "0x843b7",
+    "0x843d6",
+    "0x843f5",
+    "0x84414",
+    "0x84433",
+    "0x84452",
+    "0x84471",
+    "0x84490",
+    "0x844af",
+    "0x1393e3"
+  ],
+  "GetForegroundWindow": [
+    "0x2d967",
+    "0x2da3b",
+    "0x446a2",
+    "0x46528",
+    "0x7fabc",
+    "0x8697b",
+    "0x99423",
+    "0x99a9c",
+    "0x9cff8"
+  ],
+  "GetKeyState": [
+    "0x844ce"
+  ],
+  "GetRawInputData": [
+    "0x847f2",
+    "0x84842"
+  ],
+  "GetRawInputDeviceInfoW": [
+    "0x85797",
+    "0x899c7",
+    "0x8a849",
+    "0x8a8a2",
+    "0x8aac2",
+    "0x8ab22"
+  ],
+  "GetRawInputDeviceList": [
+    "0x8c181",
+    "0x8c297"
+  ],
+  "RegisterRawInputDevices": [
+    "0x898ac",
+    "0x8c04c",
+    "0x8c0dc",
+    "0x8c444"
+  ],
+  "SetWinEventHook": [
+    "0xa0ab4",
+    "0xa0b05",
+    "0xa0b4f"
+  ],
+  "SetWindowsHookExW": [
+    "0x4355c",
+    "0x4357c",
+    "0x4592e",
+    "0x45952"
+  ],
+  "UnhookWinEvent": [
+    "0x47130",
+    "0x47142",
+    "0x47154",
+    "0x47566",
+    "0x47578",
+    "0x4758a"
+  ],
+  "UnhookWindowsHookEx": [
+    "0x43588",
+    "0x43596",
+    "0x45b6b"
+  ],
+  "NtWriteFile": [
+    "0x56f0a"
+  ],
+  "CreateDXGIFactory1": [
+    "0xac886"
+  ],
+  "D3D11CreateDevice": [],
+  "D3DCompile": [
+    "0xae87d"
+  ]
+}
