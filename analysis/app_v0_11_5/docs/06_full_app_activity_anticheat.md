@@ -92,7 +92,7 @@ Shares session-integrity marker strings (`loggy3-session-integrity-v1`); used by
 
 ## 5. Repro / artifacts in this repo
 
-- `analysis/06_full_app_v0_11_5/` — hashes, manifest pointer, key import/string extracts, kernel module-path map.
+- `analysis/app_v0_11_5/evidence/` — hashes, manifest pointer, key import/string extracts, kernel module-path map.
 - Original stager RE remains under `analysis/00_triage/`, `analysis/decompilation/`, `analysis/docs/01-05`.
 
 *Addendum by: reverse-engineering follow-up (static, evidence-backed) — credit & thanks to Mausam5055 for the original stager RE structure/conventions.*
