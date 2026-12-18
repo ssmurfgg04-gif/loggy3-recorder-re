@@ -96,3 +96,16 @@ Shares session-integrity marker strings (`loggy3-session-integrity-v1`); used by
 - Original stager RE remains under `analysis/00_triage/`, `analysis/decompilation/`, `analysis/docs/01-05`.
 
 *Addendum by: reverse-engineering follow-up (static, evidence-backed) — credit & thanks to Mausam5055 for the original stager RE structure/conventions.*
+
+## 6. Gap closure (follow-up pass)
+
+- **Idle threshold (closed):** GUI compares `idle_secs = (GetTickCount() - LASTINPUTINFO.dwTime) / 1000.0` against **180.0s**. Constants: `1000.0` @ `0x140ff88b8`, `180.0` @ `0x141011d10` (.rdata). Idle gate helper `sub_1404bcc00` (`0x4bcc15/0x4bcc1f`) uses `setae` (>=180s). Four GetLastInputInfo/GetTickCount pairs: `0x2dce82/8c`, `0x4bcc15/1f`, `0x666166/70`, `0x8f8e51/5b`. (See `maps/gaps_gui.md`.)
+- **GetAsyncKeyState (closed):** no direct IAT call; indirect at RVA `0xad1bde` loads `GetAsyncKeyState` into `r14` and `GetKeyState` into `r15`, scans VKs 0..255 and copies 256-byte key-state table. (See `maps/gaps_gui.md`.)
+- **Kernel raw-input devices (closed):** 4x `RegisterRawInputDevices` (`0x8c04c` keyboard 1/6, `0x8c0dc` touchpad HID 0x0D/0x05, `0x8c444` 6-device HID set: consumer/pen/touch/joystick/gamepad/multi-axis; `0x898ac` mouse 1/2) all flags `0x2100` (INPUTSINK|DEVNOTIFY), cbSize 0x10. (See `maps/gaps_kernel.md`.)
+- **Kernel anti-debug (refined):** `IsDebuggerPresent` @ `0x16d7ef` inside CRT security-report fn (`0x14016d6cc`); on debugger/UEF/non-ignored path calls `0x140171960` which clears global `0x1401f6980` (flag clear). Fastfail path exists (`int 0x29` / `TerminateProcess 0xc0000417`). (See `maps/gaps_kernel.md`.)
+- **Heartbeat/overflow (closed):** `capture_heartbeat` carries `input_queue_depth/high_water/dropped` (globals `0x1401f43c0/43c8/43d0`). Overflow (`input_queue_overflow`/`context_queue_overflow`) records `first/last_drop_capture_sequence` (`0x1401f32a8/32b0`), marks `session_complete=true`, logs fatal, then `ud2` (session marked incomplete/fatal). (See `maps/gaps_kernel.md`.)
+- **Session lifecycle (closed):** `session_start -> capture_started -> capture_became_ready -> (capture_stopping/stopped) -> session_stop -> session_finalized/writer_finalized -> completion_marker_published -> session_complete`; overflow path can force incomplete+ud2. (See `maps/gaps_kernel.md`.)
+- **LOGCRYPT/session format (stronger):** magic ASCII `LOGCRYPT` (qword `0x5450595243474f4c`) validated in replay; v4 block sequence checks, v5 suffix length check, completion footer JSON validated (`logcrypt_version, encrypted_size, records_before_footer, final_data_block_sequence, ended_wall_ms` + format-marker/authenticated-footer/no-records-after-footer checks). Replay CLI: `<private_key.pem> <encrypted_session> [--dry-run --speed N --start-delay SECONDS --drift-log PATH]`. (See `maps/gaps_session_format.md`.)
+- **Replay anti-debug (closed):** `IsDebuggerPresent` @ `0x1400dd727` in `0x1400dd604` (RtlCaptureContext + UEF path); non-debug/normal path calls `0x1400e16e0` clearing global `0x14013f0f0`. (See `maps/gaps_session_format.md`.)
+
+**Remaining (honest):** exact LOGCRYPT header field layout (key wrap/nonce/sizes) not fully recovered; full GUI state-transition CFG not reconstructed; watchdog numeric reload interval/max attempts not recovered; no dynamic run.
