@@ -1,0 +1,3 @@
+https://loggy3.com/windows/latest.json
+version=0.11.5
+windows-x86_64=https://loggy3.com/windows/0.11.5/Loggy3-x86_64-223f5f026b3d16062c3fee04baa3f3781c184020123d5ba4cc974792017b3c3f-setup.exe

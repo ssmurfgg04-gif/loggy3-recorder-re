@@ -1,0 +1,25 @@
+	DLL Name: KERNEL32.dll
+	001b8e08  <none>  03b3  IsDebuggerPresent
+	001b8e90  <none>  048d  QueryUnbiasedInterruptTime
+	DLL Name: api-ms-win-core-synch-l1-2-0.dll
+	DLL Name: USER32.dll
+	001b8fd8  <none>  012a  GetAsyncKeyState
+	001b8ff8  <none>  0164  GetForegroundWindow
+	001b9038  <none>  01c4  GetRawInputData
+	001b9040  <none>  01c6  GetRawInputDeviceInfoW
+	001b9048  <none>  01c7  GetRawInputDeviceList
+	001b90d0  <none>  038f  SetWinEventHook
+	001b90d8  <none>  03a6  SetWindowsHookExW
+	DLL Name: advapi32.dll
+	DLL Name: WTSAPI32.dll
+	DLL Name: ntdll.dll
+	DLL Name: bcryptprimitives.dll
+	DLL Name: HID.DLL
+	DLL Name: ole32.dll
+	DLL Name: dxgi.dll
+	DLL Name: d3d11.dll
+	DLL Name: d3dcompiler_47.dll
+	DLL Name: oleaut32.dll
+	DLL Name: propsys.dll
+	DLL Name: shell32.dll
+	DLL Name: bcrypt.dll

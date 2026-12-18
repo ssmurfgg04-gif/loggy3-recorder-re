@@ -1,0 +1,27 @@
+	DLL Name: kernel32.dll
+	0123b2f8  <none>  0000  IsDebuggerPresent
+	DLL Name: user32.dll
+	0123b608  <none>  0000  GetAsyncKeyState
+	0123b638  <none>  0000  GetForegroundWindow
+	0123b660  <none>  0000  GetLastInputInfo
+	0123b6a0  <none>  0000  GetRawInputData
+	DLL Name: shell32.dll
+	DLL Name: api-ms-win-core-synch-l1-2-0.dll
+	DLL Name: ws2_32.dll
+	DLL Name: ntdll.dll
+	DLL Name: bcryptprimitives.dll
+	DLL Name: gdi32.dll
+	DLL Name: secur32.dll
+	DLL Name: ADVAPI32.dll
+	DLL Name: ole32.dll
+	DLL Name: dwmapi.dll
+	DLL Name: shlwapi.dll
+	DLL Name: comctl32.dll
+	DLL Name: combase.dll
+	DLL Name: powrprof.dll
+	DLL Name: crypt32.dll
+	DLL Name: oleaut32.dll
+	DLL Name: api-ms-win-core-winrt-error-l1-1-0.dll
+	DLL Name: imm32.dll
+	DLL Name: bcrypt.dll
+	DLL Name: api-ms-win-core-winrt-l1-1-0.dll
